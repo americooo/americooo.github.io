@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amirbek Raxmatullayev — Security Engineer &amp; Cloud Researcher</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0A0E12;
+    --bg-2:#0D1319;
+    --surface:#121920;
+    --surface-2:#1A222B;
+    --border:#232D38;
+    --text:#E7ECEF;
+    --text-dim:#8B99A6;
+    --text-faint:#5A6672;
+    --accent:#C99A3D;
+    --accent-soft:#C99A3D33;
+    --steel:#5C89A8;
+    --steel-soft:#5C89A822;
+    --rust:#B4483A;
+    --rust-soft:#B4483A22;
+    --good:#6FA37A;
+    --good-soft:#6FA37A22;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  ::selection{ background:var(--accent-soft); color:var(--accent); }
+
+  a{ color:inherit; text-decoration:none; }
+
+  .mono{ font-family:'JetBrains Mono', monospace; }
+
+  /* subtle grid texture background */
+  .grid-bg{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background-image:
+      linear-gradient(rgba(201,154,61,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,154,61,0.035) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 30%, transparent 75%);
+  }
+
+  .wrap{ max-width:1080px; margin:0 auto; padding:0 32px; position:relative; z-index:1; }
+
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--accent);
+    outline-offset:3px;
+    border-radius:2px;
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky; top:0; z-index:50;
+    backdrop-filter:blur(14px);
+    background:rgba(10,14,18,0.72);
+    border-bottom:1px solid var(--border);
+  }
+  nav .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    padding-top:18px; padding-bottom:18px;
+  }
+  .brand{
+    font-family:'JetBrains Mono', monospace;
+    font-size:14px; font-weight:700; letter-spacing:0.02em;
+    color:var(--text);
+    display:flex; align-items:center; gap:8px;
+  }
+  .brand .dot{
+    width:8px; height:8px; border-radius:50%;
+    background:var(--good);
+    box-shadow:0 0 8px var(--good);
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{ opacity:1; }
+    50%{ opacity:0.35; }
+  }
+  .navlinks{ display:flex; gap:28px; font-size:14px; color:var(--text-dim); }
+  .navlinks a{ transition:color 0.2s ease; }
+  .navlinks a:hover{ color:var(--accent); }
+  @media (max-width:720px){ .navlinks{ display:none; } }
+
+  /* ---------- HERO ---------- */
+  header.hero{
+    padding:120px 0 90px;
+    position:relative;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:10px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--accent);
+    border:1px solid var(--accent-soft);
+    background:var(--accent-soft);
+    padding:6px 12px;
+    border-radius:3px;
+    opacity:0;
+    animation: rise 0.7s ease forwards;
+  }
+  h1.name{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:clamp(48px, 8vw, 92px);
+    line-height:1.02;
+    margin-top:22px;
+    letter-spacing:-0.01em;
+    opacity:0;
+    animation: rise 0.8s ease forwards 0.12s;
+  }
+  h1.name em{
+    font-style:italic;
+    font-weight:500;
+    color:var(--accent);
+  }
+  .role-line{
+    margin-top:20px;
+    font-size:clamp(16px,2.4vw,20px);
+    color:var(--text-dim);
+    max-width:640px;
+    opacity:0;
+    animation: rise 0.8s ease forwards 0.24s;
+  }
+  .role-line strong{ color:var(--text); font-weight:600; }
+
+  .hero-meta{
+    margin-top:40px;
+    display:flex; flex-wrap:wrap; gap:14px;
+    opacity:0;
+    animation: rise 0.8s ease forwards 0.36s;
+  }
+  .meta-chip{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px;
+    color:var(--text-dim);
+    border:1px solid var(--border);
+    padding:8px 13px;
+    border-radius:3px;
+    background:var(--surface);
+  }
+  .meta-chip b{ color:var(--steel); font-weight:600; }
+
+  @keyframes rise{
+    from{ opacity:0; transform:translateY(14px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .eyebrow, h1.name, .role-line, .hero-meta, .reveal { animation:none !important; opacity:1 !important; transform:none !important; }
+    .brand .dot{ animation:none; }
+  }
+
+  /* ---------- SECTION SCAFFOLD ---------- */
+  section{ padding:100px 0; border-top:1px solid var(--border); position:relative; }
+  .section-head{
+    display:flex; align-items:baseline; gap:16px;
+    margin-bottom:48px;
+    flex-wrap:wrap;
+  }
+  .section-num{
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px; color:var(--text-faint);
+  }
+  .section-title{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:clamp(28px,4vw,38px);
+  }
+  .section-sub{
+    color:var(--text-dim);
+    font-size:15.5px;
+    max-width:560px;
+    margin-top:-32px;
+    margin-bottom:44px;
+  }
+
+  .reveal{
+    opacity:0; transform:translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.in-view{ opacity:1; transform:translateY(0); }
+
+  /* ---------- ADVISORY LEDGER (signature) ---------- */
+  .advisory{
+    border:1px solid var(--border);
+    background:linear-gradient(180deg, var(--surface), var(--bg-2));
+    border-radius:8px;
+    overflow:hidden;
+    margin-bottom:18px;
+  }
+  .advisory-head{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 22px;
+    border-bottom:1px solid var(--border);
+    background:var(--surface-2);
+    flex-wrap:wrap; gap:10px;
+  }
+  .advisory-id{
+    font-family:'JetBrains Mono', monospace;
+    font-size:14.5px; font-weight:700;
+    color:var(--text);
+  }
+  .advisory-status{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11.5px; letter-spacing:0.05em; text-transform:uppercase;
+    padding:4px 10px; border-radius:999px;
+    background:var(--good-soft); color:var(--good);
+    border:1px solid var(--good-soft);
+  }
+  .advisory-body{ padding:20px 22px 24px; }
+  .advisory-title{ font-size:17px; font-weight:600; color:var(--text); margin-bottom:8px; }
+  .advisory-desc{ color:var(--text-dim); font-size:14.5px; max-width:640px; }
+  .advisory-tags{ display:flex; gap:8px; margin-top:16px; flex-wrap:wrap; }
+  .tag{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px; letter-spacing:0.03em;
+    padding:4px 9px; border-radius:3px;
+    border:1px solid var(--border);
+    color:var(--text-faint);
+  }
+  .tag.rust{ color:var(--rust); border-color:var(--rust-soft); background:var(--rust-soft); }
+  .tag.steel{ color:var(--steel); border-color:var(--steel-soft); background:var(--steel-soft); }
+
+  /* ---------- PROJECTS ---------- */
+  .projects-grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:20px;
+  }
+  @media (max-width:760px){ .projects-grid{ grid-template-columns:1fr; } }
+
+  .project-card{
+    border:1px solid var(--border);
+    background:var(--surface);
+    border-radius:8px;
+    padding:28px 26px;
+    transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
+    position:relative;
+  }
+  .project-card:hover{
+    border-color:var(--accent-soft);
+    transform:translateY(-3px);
+    background:var(--surface-2);
+  }
+  .project-index{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px; color:var(--text-faint);
+  }
+  .project-name{
+    font-family:'Fraunces', serif;
+    font-size:23px; font-weight:600;
+    margin-top:10px; margin-bottom:12px;
+    color:var(--text);
+  }
+  .project-desc{ color:var(--text-dim); font-size:14.5px; margin-bottom:18px; }
+  .project-stack{ display:flex; gap:7px; flex-wrap:wrap; }
+
+  .project-card.wide{ grid-column: 1 / -1; }
+
+  /* ---------- TIMELINE (career path) ---------- */
+  .timeline{ position:relative; padding-left:36px; }
+  .timeline::before{
+    content:''; position:absolute; left:6px; top:6px; bottom:6px;
+    width:1px; background:linear-gradient(var(--accent), transparent 90%);
+  }
+  .tl-item{ position:relative; padding-bottom:36px; }
+  .tl-item:last-child{ padding-bottom:0; }
+  .tl-dot{
+    position:absolute; left:-36px; top:2px;
+    width:13px; height:13px; border-radius:50%;
+    background:var(--bg); border:2px solid var(--accent);
+  }
+  .tl-item.done .tl-dot{ background:var(--accent); }
+  .tl-stage{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px; color:var(--text-faint); letter-spacing:0.04em;
+  }
+  .tl-title{ font-size:18px; font-weight:600; margin-top:4px; }
+  .tl-desc{ color:var(--text-dim); font-size:14.5px; margin-top:4px; max-width:520px; }
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(220px,1fr));
+    gap:1px;
+    background:var(--border);
+    border:1px solid var(--border);
+    border-radius:8px;
+    overflow:hidden;
+  }
+  .skill-block{ background:var(--surface); padding:26px; }
+  .skill-cat{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11.5px; letter-spacing:0.06em; text-transform:uppercase;
+    color:var(--steel); margin-bottom:14px;
+  }
+  .skill-list{ list-style:none; display:flex; flex-direction:column; gap:9px; }
+  .skill-list li{ font-size:14.5px; color:var(--text-dim); }
+  .skill-list li::before{ content:'— '; color:var(--text-faint); }
+
+  /* ---------- CONTACT ---------- */
+  .contact-card{
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:56px 40px;
+    text-align:center;
+    background:radial-gradient(ellipse at top, var(--surface-2), var(--bg-2));
+  }
+  .contact-title{
+    font-family:'Fraunces', serif; font-style:italic;
+    font-size:clamp(26px,4vw,36px); font-weight:500;
+    max-width:600px; margin:0 auto 30px;
+  }
+  .contact-links{ display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+  .contact-link{
+    font-family:'JetBrains Mono', monospace; font-size:14px;
+    padding:12px 22px; border:1px solid var(--border); border-radius:6px;
+    color:var(--text); transition: all 0.2s ease;
+  }
+  .contact-link:hover{ border-color:var(--accent); color:var(--accent); background:var(--accent-soft); }
+
+  footer{
+    padding:36px 0 50px;
+    text-align:center;
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px; color:var(--text-faint);
+  }
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+
+<nav>
+  <div class="wrap">
+    <div class="brand"><span class="dot"></span>A.RAXMATULLAYEV<span style="color:var(--text-faint)">.dev</span></div>
+    <div class="navlinks">
+      <a href="#advisories">Advisories</a>
+      <a href="#projects">Projects</a>
+      <a href="#path">Path</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">STATUS: ACTIVELY SCANNING</span>
+    <h1 class="name">Amirbek Raxmatullayev<br><em>secures systems</em>, one CVE at a time.</h1>
+    <p class="role-line">
+      <strong>Cybersecurity &amp; Cloud Computing student</strong> at Acharya University, founder of
+      <strong>BEK Coders</strong>, and an aspiring Red Team operator building toward
+      <strong>eJPT → OSCP → CRTO → OSEP</strong>.
+    </p>
+    <div class="hero-meta">
+      <span class="meta-chip">📍 <b>Bukhara Region</b>, Uzbekistan</span>
+      <span class="meta-chip">🔎 <b>2</b> CVEs published</span>
+      <span class="meta-chip">🛠 Building <b>VulnScope</b></span>
+      <span class="meta-chip">gh: <b>@americooo</b></span>
+    </div>
+  </div>
+</header>
+
+<section id="advisories">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num mono">01</span>
+      <h2 class="section-title">Advisory Ledger</h2>
+    </div>
+    <p class="section-sub">Vulnerabilities I discovered, disclosed, and got assigned CVE identifiers for — found via a custom Semgrep static-analysis workflow targeting Django open-source projects.</p>
+
+    <div class="advisory reveal">
+      <div class="advisory-head">
+        <span class="advisory-id">CVE-2026-64821</span>
+        <span class="advisory-status">Published</span>
+      </div>
+      <div class="advisory-body">
+        <div class="advisory-title">Cross-Site Request Forgery via GET request — djangoSIGE</div>
+        <p class="advisory-desc">State-changing action reachable through a GET request with no CSRF protection, allowing an attacker to trigger the action via a crafted link. Disclosed with a working patch through VulnCheck.</p>
+        <div class="advisory-tags">
+          <span class="tag rust">CSRF</span>
+          <span class="tag steel">Django</span>
+          <span class="tag">Patch Included</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="advisory reveal">
+      <div class="advisory-head">
+        <span class="advisory-id">CVE-2026-64822</span>
+        <span class="advisory-status">Published</span>
+      </div>
+      <div class="advisory-body">
+        <div class="advisory-title">User Enumeration — djangoSIGE</div>
+        <p class="advisory-desc">Differing application responses leak whether a given username or email exists, enabling account enumeration ahead of credential-stuffing or targeted phishing. Disclosed with remediation guidance through VulnCheck.</p>
+        <div class="advisory-tags">
+          <span class="tag rust">Enumeration</span>
+          <span class="tag steel">Django</span>
+          <span class="tag">Patch Included</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num mono">02</span>
+      <h2 class="section-title">Projects</h2>
+    </div>
+    <p class="section-sub">From full-stack security platforms to endpoint tooling and hands-on exploitation writeups.</p>
+
+    <div class="projects-grid">
+
+      <div class="project-card wide reveal">
+        <span class="project-index">FLAGSHIP</span>
+        <div class="project-name">VulnScope</div>
+        <p class="project-desc">An automated vulnerability assessment platform built on FastAPI, React, PostgreSQL, and Redis — orchestrated with Docker and Celery workers. Aggregates live intelligence from the NVD, EPSS, KEV, Shodan, and MITRE ATT&amp;CK to score and prioritize findings. Currently being shaped into a B2B cybersecurity SaaS entry for the President Tech Award.</p>
+        <div class="project-stack">
+          <span class="tag steel">FastAPI</span>
+          <span class="tag steel">React</span>
+          <span class="tag steel">PostgreSQL</span>
+          <span class="tag steel">Redis</span>
+          <span class="tag steel">Docker</span>
+          <span class="tag">NVD / EPSS / KEV</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <span class="project-index">02</span>
+        <div class="project-name">SecureGuard</div>
+        <p class="project-desc">A Python + YARA endpoint security tool for Ubuntu with an async architecture, eBPF-based behavioral monitoring, and a PyQt6 dashboard for live alerts.</p>
+        <div class="project-stack">
+          <span class="tag steel">Python</span>
+          <span class="tag steel">YARA</span>
+          <span class="tag">eBPF</span>
+          <span class="tag">PyQt6</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <span class="project-index">03</span>
+        <div class="project-name">BEK Coders CTF Platform</div>
+        <p class="project-desc">Hybrid static + Docker CTF delivery system with custom <span class="mono">bekCTF{}</span> flag format, built to support a 4-month PEN-100-aligned Cyber Security Fundamentals curriculum for BEK Coders.</p>
+        <div class="project-stack">
+          <span class="tag steel">Docker</span>
+          <span class="tag">CTF</span>
+          <span class="tag">Curriculum Design</span>
+        </div>
+      </div>
+
+      <div class="project-card wide reveal">
+        <span class="project-index">WRITEUP</span>
+        <div class="project-name">Kioptrix: Level 1</div>
+        <p class="project-desc">My foundational hands-on exploitation lab — full compromise via CVE-2003-0201 (Samba) using Metasploit, documented end-to-end and published as a pentest writeup on GitHub.</p>
+        <div class="project-stack">
+          <span class="tag rust">CVE-2003-0201</span>
+          <span class="tag steel">Metasploit</span>
+          <span class="tag">Writeup</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="path">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num mono">03</span>
+      <h2 class="section-title">Career Path</h2>
+    </div>
+    <p class="section-sub">The certification and role sequence I'm working through on the way to Red Team Lead.</p>
+
+    <div class="timeline">
+      <div class="tl-item done reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-stage">FOUNDATION — IN PROGRESS</div>
+        <div class="tl-title">eJPT</div>
+        <div class="tl-desc">Practical entry-level penetration testing certification — building the fundamentals before OSCP.</div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-stage">OFFENSIVE SECURITY</div>
+        <div class="tl-title">OSCP</div>
+        <div class="tl-desc">Hands-on penetration testing certification proving real exploitation ability under exam conditions.</div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-stage">RED TEAM OPERATIONS</div>
+        <div class="tl-title">CRTO</div>
+        <div class="tl-desc">Red team operator certification focused on adversary simulation and C2 tradecraft.</div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-stage">ADVANCED TRADECRAFT</div>
+        <div class="tl-title">OSEP</div>
+        <div class="tl-desc">Advanced evasion and penetration testing — bypassing modern defenses in mature environments.</div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-stage">DESTINATION</div>
+        <div class="tl-title">Red Team Lead</div>
+        <div class="tl-desc">Target roles at firms such as Turan Security or OneSec, alongside a future international master's degree in cybersecurity.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num mono">04</span>
+      <h2 class="section-title">Toolset</h2>
+    </div>
+    <p class="section-sub">What I work with day to day, across offensive security, cloud, and hardware.</p>
+
+    <div class="skills-grid reveal">
+      <div class="skill-block">
+        <div class="skill-cat">Offensive Security</div>
+        <ul class="skill-list">
+          <li>Web App Penetration Testing</li>
+          <li>Semgrep Static Analysis</li>
+          <li>Metasploit</li>
+          <li>CTF Challenge Design</li>
+        </ul>
+      </div>
+      <div class="skill-block">
+        <div class="skill-cat">Cloud &amp; Infra</div>
+        <ul class="skill-list">
+          <li>Docker &amp; Docker Compose</li>
+          <li>PostgreSQL / Redis</li>
+          <li>Nginx</li>
+          <li>Cloud Security Fundamentals</li>
+        </ul>
+      </div>
+      <div class="skill-block">
+        <div class="skill-cat">Application Dev</div>
+        <ul class="skill-list">
+          <li>FastAPI / Python</li>
+          <li>React</li>
+          <li>Celery Workers</li>
+        </ul>
+      </div>
+      <div class="skill-block">
+        <div class="skill-cat">Hardware / IoT</div>
+        <ul class="skill-list">
+          <li>ESP32 &amp; Arduino</li>
+          <li>MQTT / CoAP</li>
+          <li>Smart Automation Builds</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-card reveal">
+      <div class="contact-title">Open to cybersecurity internships and collaborations — currently applying to <span class="mono" style="font-style:normal;">The Red Users</span>.</div>
+      <div class="contact-links">
+        <a class="contact-link" href="https://github.com/americooo" target="_blank" rel="noopener">GitHub → @americooo</a>
+        <a class="contact-link" href="https://t.me/americo444" target="_blank" rel="noopener">Telegram → @americo444</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Built &amp; deployed by Amirbek Raxmatullayev — © <span id="year"></span>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        e.target.classList.add('in-view');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
